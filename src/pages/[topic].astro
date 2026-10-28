@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicPage from '../components/TopicPage.astro';
+import { readyTopics } from '../data/topics';
+
+export function getStaticPaths() {
+  return readyTopics().map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<BaseLayout title={topic.title} description={topic.description}>
+  <a class="skip-link" href="#isi">Lewati ke isi utama</a>
+
+  <header class="relative z-40 border-b border-[#173b3f]/10 bg-[#f7f0df]/92 backdrop-blur">
+    <div class="container-site flex min-h-20 items-center justify-between gap-6 py-3">
+      <a href="/" aria-label="Kembali ke panduan" class="shrink-0">
+        <img src="/assets/logo.svg" alt="Panduan Benteng Rotterdam" class="h-14 w-auto md:h-16" width="520" height="120" />
+      </a>
+      <a href="/#kunjungan" class="rounded-full bg-[#173b3f] px-4 py-2.5 text-sm font-black text-white hover:bg-[#8a3428]">Kembali ke panduan</a>
+    </div>
+  </header>
+
+  <TopicPage topic={topic} />
+
+  <footer class="border-t border-[#173b3f]/15 bg-[#fffaf0] py-12">
+    <div class="container-site">
+      <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <img src="/assets/logo.svg" alt="Panduan Benteng Rotterdam" class="h-16 w-auto" width="520" height="120" />
+          <p class="mt-5 max-w-md text-sm leading-6 text-[#173b3f]/65">Proyek panduan informasi wisata nirlaba yang independen untuk membantu pengunjung memahami Benteng Rotterdam dengan konteks sejarah dan informasi praktis.</p>
+        </div>
+        <div class="grid gap-7 text-sm leading-6 text-[#173b3f]/65 md:grid-cols-2">
+          <div>
+            <p class="font-black text-[#173b3f]">Pernyataan independensi</p>
+            <p class="mt-2">Situs ini merupakan proyek panduan informasi wisata nirlaba yang independen dan tidak memiliki hubungan afiliasi dengan pengelola Benteng Rotterdam maupun instansi resmi lainnya.</p>
+          </div>
+          <div>
+            <p class="font-black text-[#173b3f]">Rujukan publik</p>
+            <p class="mt-2">Informasi dirujuk dan diperiksa silang dengan publikasi Pemerintah Kota Makassar, Disbudpar Sulsel, serta Kementerian Pariwisata Republik Indonesia. Tidak terdapat rekomendasi komersial berbayar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col gap-5 border-t border-[#173b3f]/12 pt-6 text-xs leading-5 text-[#173b3f]/60 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p>© 2026 Panduan Benteng Rotterdam. Hak cipta dilindungi.</p>
+        </div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 font-bold text-[#173b3f]">
+          <a href="/kebijakan-privasi/" class="underline hover:text-[#8a3428]">Kebijakan Privasi</a>
+          <a href="/syarat-layanan/" class="underline hover:text-[#8a3428]">Syarat Layanan</a>
+          <a href="/pengaturan-cookie/" class="underline hover:text-[#8a3428]">Pengaturan Cookie</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

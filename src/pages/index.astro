@@ -1,9 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { readyTopics, GROUP_LABELS } from '../data/topics';
 
-const title = 'Fort Rotterdam Makassar: Benteng, Museum La Galigo & Kunjungan';
-const description = 'Panduan Fort Rotterdam (Benteng Rotterdam) Makassar: sejarah Gowa–Tallo, lokasi, perbedaan jam benteng dan Museum La Galigo, sumber tarif bertanggal dan persiapan kunjungan.';
+const relatedPages = readyTopics();
+const groupOrder = ['attraction', 'visit', 'around', 'itinerary'] as const;
+const relatedByGroup = groupOrder
+  .map((g) => ({
+    group: g,
+    label: GROUP_LABELS[g],
+    pages: relatedPages.filter((p) => p.group === g),
+  }))
+  .filter((b) => b.pages.length > 0);
+
+const title = 'Fort Rotterdam Makassar: Jam Buka, Tiket & Cara ke Sana';
+const description = 'Panduan Benteng Rotterdam Makassar: jam buka 08.00–18.00, tiket Museum La Galigo, rute dari Bandara Sultan Hasanuddin, sejarah Gowa–VOC & tips berkunjung (sumber bertanggal 2026).';
 const pageUrl = Astro.site ? new URL('/', Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL('/photos/halaman-tengah.webp', Astro.site).href : undefined;
 
@@ -336,7 +347,7 @@ const faqSchema = {
             <li><a class="underline" href="https://maps.app.goo.gl/scD13PUJ1NsUtpGr8">Maps, diperiksa 19 Oktober 2026</a>: benteng 08.00–18.00 setiap hari. Jangan samakan listing benteng dengan jam museum atau semua ruang.</li>
           </ul>
           <p class="mt-4 leading-7 text-[#173b3f]/70">Panduan membandingkan publikasi Pemerintah Kota Makassar, Dinas Pariwisata Kota Makassar, Dinas Kebudayaan dan Kepariwisataan Provinsi Sulawesi Selatan, Kementerian Pariwisata Republik Indonesia, informasi lokasi Google Maps, serta sumber kebudayaan publik. Jika sumber operasional berbeda, kami menandai ketidakpastian alih-alih menyamarkannya.</p>
-          <p class="mt-4 rounded-2xl border border-[#8a3428]/20 bg-[#8a3428]/6 p-4 text-sm leading-6"><strong>Catatan peringkat:</strong> Google Maps yang diperiksa 19 Oktober 2026 menampilkan 4,5/5 dari 14.486 ulasan. Ini penilaian pihak ketiga, bukan ulasan yang dikumpulkan panduan ini.</p>
+          <p class="mt-4 rounded-2xl border border-[#8a3428]/20 bg-[#8a3428]/6 p-4 text-sm leading-6"><strong>Catatan peringkat:</strong> Google Maps yang diperiksa 19 Oktober 2026 menampilkan 4,5/5 dari 14.490 ulasan. Ini penilaian pihak ketiga, bukan ulasan yang dikumpulkan panduan ini.</p>
         </div>
         <div>
           <p class="eyebrow">Kredit foto</p>
@@ -351,6 +362,34 @@ const faqSchema = {
             <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" class="underline">Lisensi CC BY-SA 3.0</a>
           </div>
           <p class="mt-4 text-xs leading-5 text-[#173b3f]/55">Berkas pada situs telah diubah ukuran dan formatnya untuk performa web. Hak cipta tetap milik fotografer masing-masing sesuai lisensi asal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space bg-[#e8d5ae]">
+      <div class="container-site">
+        <div class="grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
+          <div>
+            <p class="eyebrow">Panduan mendalam</p>
+            <h2 class="section-title mt-4 text-[#173b3f]">Topik lanjutan per topik.</h2>
+          </div>
+          <p class="max-w-xl leading-7 text-[#173b3f]/72">Daripada menumpuk semua jawaban di satu halaman, kami memisahkan panduan berdasarkan kebutuhan nyata pengunjung: cara ke sana, biaya, jam buka, museum, sejarah, dan sekitar kota.</p>
+        </div>
+
+        <div class="mt-12 grid gap-14">
+          {relatedByGroup.map((block) => (
+            <div>
+              <h3 class="text-sm font-black uppercase tracking-[0.2em] text-[#8a3428]">{block.label}</h3>
+              <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {block.pages.map((page) => (
+                  <a href={`/${page.slug}/`} class="group rounded-[28px] bg-[#fffaf0] p-7 transition hover:border-[#8a3428]/40">
+                    <h4 class="text-2xl font-bold text-[#173b3f] group-hover:text-[#8a3428]">{page.h1}</h4>
+                    <p class="mt-3 text-sm leading-6 text-[#173b3f]/65">{page.lead}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
