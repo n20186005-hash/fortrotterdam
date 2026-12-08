@@ -1,0 +1,33 @@
+---
+import type { TopicSection } from '../data/topics';
+interface Props { section: TopicSection }
+const { section } = Astro.props;
+---
+<article>
+  <h2 class="text-3xl font-bold text-[#173b3f]">{section.heading}</h2>
+  {section.paragraphs?.map((p) => (
+    <p class="mt-4 leading-7 text-[#173b3f]/72">{p}</p>
+  ))}
+  {section.bullets && (
+    <ul class="mt-5 grid gap-3 text-sm leading-6 text-[#173b3f]/72 sm:grid-cols-2">
+      {section.bullets.map((b) => (
+        <li class="border-t border-[#173b3f]/16 pt-3">• {b}</li>
+      ))}
+    </ul>
+  )}
+  {section.steps && (
+    <ol class="mt-4 list-decimal space-y-2 pl-6 leading-7 text-[#173b3f]/72">
+      {section.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  )}
+  {section.callout && (
+    <p class="mt-5 rounded-2xl border border-[#8a3428]/20 bg-[#8a3428]/6 p-4 text-sm leading-6 text-[#173b3f]/80">
+      <strong class="text-[#8a3428]">Catatan:</strong> {section.callout}
+    </p>
+  )}
+  {section.links && (
+    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-[#8a3428]">
+      {section.links.map(({ label, href }) => <li><a class="underline" href={href}>{label}</a></li>)}
+    </ul>
+  )}
+</article>

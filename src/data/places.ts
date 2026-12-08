@@ -56,6 +56,8 @@ export interface Visit {
   arrival: string;
   manager?: string;
   hours?: string;
+  duration?: string;
+  operationsSource?: string;
   access?: string;
   fee?: string;
   rating?: { stars: string; count: string; date: string; source: string; label: string };
@@ -128,6 +130,28 @@ export function legacyVisit(slug: string): Visit {
 }
 
 const accessDetails: Record<string, Partial<Visit>> = {
+  'bantimurung': {
+    hours: 'Setiap hari 08.00–17.00 WITA menurut SISPARnas.',
+    fee: 'SISPARnas mencantumkan rentang Rp30.000–Rp225.000. Pilih kategori pengunjung di loket.',
+    operationsSource: 'https://sisparnas.kemenpar.go.id/p/55244',
+  },
+  'taman-arkeologi-leang-leang': {
+    hours: 'Selasa–Minggu 08.00–16.00 WITA. Senin tutup menurut profil Kelurahan Leang-Leang.',
+    operationsSource: 'https://kel-leangleang.maroskab.go.id/wisata',
+  },
+  'museum-balla-lompoa': {
+    hours: 'Senin–Minggu 09.00–16.00 WITA. Tutup pada hari libur nasional.',
+    fee: 'Rp2.000 per pengunjung.',
+    operationsSource: 'https://museum.kemenbud.go.id/museum/profile/museum%2Bballa%2Blompoa',
+  },
+  'monumen-mandala': {
+    hours: 'Museum buka Senin–Jumat 08.00–16.00 WITA. Tutup pada akhir pekan dan hari libur nasional.',
+    fee: 'Tiket museum Rp10.000 per pengunjung.',
+    operationsSource: 'https://museum.kemenbud.go.id/museum/profile/museum%2Bmonumen%2Bmandala%2Bpembebasan%2Birian%2Bbarat',
+  },
+  'pemandian-air-panas-realolo': {
+    fee: 'Mulai Rp5.000 menurut JADesta.',
+  },
   'pulau-lakkang': {
     access: mapFor('Dermaga Kera-Kera', 'Tamalanrea, Makassar'),
     fee: 'Sepakati tarif perahu untuk pergi dan kembali sebelum berangkat.',

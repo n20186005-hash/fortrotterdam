@@ -2,6 +2,7 @@
 import { GROUP_LABELS, getTopic, type Topic } from '../data/topics';
 
 import { legacyVisit } from '../data/places';
+import TopicSection from './TopicSection.astro';
 import VisitInfo from './VisitInfo.astro';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { topic } = Astro.props;
+const introduction = topic.about ? topic.sections.slice(0, 3) : [];
+const bodySections = topic.about ? topic.sections.slice(3) : topic.sections;
 const homeUrl = Astro.site ? new URL('/', Astro.site).href : '/';
 const selfUrl = Astro.site ? new URL(`/${topic.slug}/`, Astro.site).href : `/${topic.slug}/`;
 const info = topic.info ?? (topic.group === 'attraction' || topic.group === 'visit' || ['pantai-losari', 'museum-kota-makassar', 'kota-lama-makassar', 'pelabuhan-paotere', 'masjid-raya-makassar'].includes(topic.slug) ? legacyVisit(topic.slug) : undefined);
@@ -52,7 +55,7 @@ const breadcrumbSchema = {
 <main id="isi">
   <section class="relative overflow-hidden pb-16 pt-10 md:pb-20 md:pt-14">
     <div class="container-site">
-      <nav aria-label="Breadcrumb" class="mb-6 text-sm font-bold text-[#173b3f]/60">
+      <nav aria-label="Jejak navigasi" class="mb-6 text-sm font-bold text-[#173b3f]/60">
         <a href="/" class="hover:text-[#8a3428]">Beranda</a>
         <span class="px-2 text-[#8a3428]">/</span>
         {topic.info ? <a class="underline" href="/destinasi-sekitar/">{groupLabel}</a> : <span>{groupLabel}</span>}
@@ -72,6 +75,7 @@ const breadcrumbSchema = {
   <section class="section-space !pb-10">
     <div class="container-site grid gap-12 lg:grid-cols-[1.35fr_.65fr] lg:items-start">
       <div class="space-y-12">
+        {introduction.map((section) => <TopicSection section={section} />)}
         {topic.about && (
           <section class="rounded-2xl border border-[#173b3f]/15 bg-[#fffaf0] p-6 text-[#173b3f]">
             <h2 class="text-2xl font-bold">Tentang {topic.h1}</h2>
@@ -82,30 +86,8 @@ const breadcrumbSchema = {
         )}
         {info && <VisitInfo info={info} name={topic.info ? topic.h1 : undefined} />}
         {
-          topic.sections.map((section) => (
-            <article>
-              <h2 class="text-3xl font-bold text-[#173b3f]">{section.heading}</h2>
-              {section.paragraphs?.map((p) => (
-                <p class="mt-4 leading-7 text-[#173b3f]/72">{p}</p>
-              ))}
-              {section.bullets && (
-                <ul class="mt-5 grid gap-3 text-sm leading-6 text-[#173b3f]/72 sm:grid-cols-2">
-                  {section.bullets.map((b) => (
-                    <li class="border-t border-[#173b3f]/16 pt-3">• {b}</li>
-                  ))}
-                </ul>
-              )}
-              {section.steps && (
-                <ol class="mt-4 list-decimal space-y-2 pl-6 leading-7 text-[#173b3f]/72">
-                  {section.steps.map((step) => <li>{step}</li>)}
-                </ol>
-              )}
-              {section.callout && (
-                <p class="mt-5 rounded-2xl border border-[#8a3428]/20 bg-[#8a3428]/6 p-4 text-sm leading-6 text-[#173b3f]/80">
-                  <strong class="text-[#8a3428]">Catatan:</strong> {section.callout}
-                </p>
-              )}
-            </article>
+          bodySections.map((section) => (
+            <TopicSection section={section} />
           ))
         }
       </div>
@@ -117,7 +99,7 @@ const breadcrumbSchema = {
         </figure>}
         <div class="mt-5 rounded-2xl border border-[#173b3f]/10 bg-[#173b3f]/[.03] p-5 text-sm leading-6 text-[#173b3f]/70">
           <p class="font-black text-[#173b3f]">Panduan independen</p>
-          <p class="mt-2">Halaman ini tidak menjual tiket dan tidak terafiliasi dengan pengelola benteng. Konfirmasikan jam, biaya, dan akses di lokasi.</p>
+          {!topic.info && <p class="mt-2">Halaman ini tidak menjual tiket dan tidak terafiliasi dengan pengelola benteng. Konfirmasikan jam, biaya, dan akses di lokasi.</p>}
           <a class="mt-3 inline-block font-bold underline" href="/destinasi-sekitar/">Daftar destinasi sekitar</a>
         </div>
       </aside>

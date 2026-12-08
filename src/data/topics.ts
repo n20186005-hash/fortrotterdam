@@ -13,6 +13,7 @@ export interface TopicSection {
   paragraphs?: string[];
   bullets?: string[];
   steps?: string[];
+  links?: { label: string; href: string }[];
   callout?: string;
 }
 
