@@ -1,3 +1,6 @@
+import { placeTopics } from './place-topics';
+import type { Visit } from './places';
+
 // Lapisan data untuk halaman topik (long-tail) fortrotterdam.com.
 // Semua konten berbahasa Indonesia (satu bahasa, sesuai pangsa lalu lintas GSC).
 // Topik dengan `ready: true` dibangun menjadi halaman; sisanya tercatat di
@@ -9,6 +12,7 @@ export interface TopicSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  steps?: string[];
   callout?: string;
 }
 
@@ -26,7 +30,10 @@ export interface Topic {
   h1: string;
   lead: string;
   updated: string;
-  image: string;
+  image?: string;
+  info?: Visit;
+  photoSource?: string;
+  about?: { text: string; source: string; background: string };
   sections: TopicSection[];
   faqs: TopicFaq[];
   related: string[];
@@ -389,7 +396,6 @@ export const topics: Record<string, Topic> = {
     ],
     related: ['museum-la-galigo', 'benteng-panyua-julukan', 'perjanjian-bungaya', 'pangeran-diponegoro-benteng-rotterdam'],
   },
-};
 
   // ─────────────────────────────────────────────────────────────
   // Silo A — arsitektur & konten atraksi (lanjutan)
@@ -2398,13 +2404,14 @@ export const DRAFT_PLAN: { slug: string; group: TopicGroup; title: string; descr
 
 export const topicSlugs: string[] = [
   ...Object.keys(topics),
+  ...placeTopics.map(({ slug }) => slug),
   ...DRAFT_PLAN.map((d) => d.slug),
 ];
 
 export function getTopic(slug: string): Topic | undefined {
-  return topics[slug];
+  return Object.hasOwn(topics, slug) ? topics[slug] : placeTopics.find((topic) => topic.slug === slug);
 }
 
-export function readyTopics(): Topic[] {
-  return Object.values(topics).filter((t) => t.ready);
+export function readyTopics(includePlaces = true): Topic[] {
+  return [...Object.values(topics), ...(includePlaces ? placeTopics : [])].filter((t) => t.ready);
 }

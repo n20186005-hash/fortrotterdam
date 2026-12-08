@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { readyTopics, GROUP_LABELS } from '../data/topics';
 
-const relatedPages = readyTopics();
+const relatedPages = readyTopics(false);
 const groupOrder = ['attraction', 'visit', 'around', 'itinerary'] as const;
 const relatedByGroup = groupOrder
   .map((g) => ({
@@ -298,6 +298,25 @@ const faqSchema = {
             <article class="rounded-2xl bg-[#fffaf0]/70 p-5"><h3 class="text-xl font-bold">Kawasan Kota Lama & Pecinan</h3><p class="mt-2 text-sm leading-6 text-[#173b3f]/65">Koridor bersejarah yang menunjukkan perkembangan permukiman dan perdagangan di sekitar pusat kolonial lama.</p></article>
             <article class="rounded-2xl bg-[#fffaf0]/70 p-5"><h3 class="text-xl font-bold">Pelabuhan Paotere</h3><p class="mt-2 text-sm leading-6 text-[#173b3f]/65">Kawasan pelabuhan tradisional yang memberi konteks tambahan tentang identitas maritim Makassar dan Sulawesi Selatan.</p></article>
           </div>
+        </div>
+      </div>
+      <div class="container-site mt-12">
+        <div class="border-t border-[#173b3f]/20 pt-10">
+          <h2 class="section-title text-[#173b3f]">Jelajahi destinasi sekitar</h2>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['pulau-lakkang', 'Pulau Lakkang', 'Naik perahu menyusuri delta Sungai Tallo.'],
+              ['mangrove-lantebung', 'Mangrove Lantebung', 'Ikuti jalur papan di pesisir Bira.'],
+              ['benteng-somba-opu', 'Benteng Somba Opu', 'Lihat sisa tembok bata Kerajaan Gowa.'],
+              ['rammang-rammang', 'Rammang-Rammang', 'Susuri sungai di antara perbukitan karst Maros.'],
+            ].map(([slug, name, description]) => (
+              <a href={`/${slug}/`} class="rounded-2xl bg-[#fffaf0]/70 p-5 hover:bg-[#fffaf0]">
+                <h3 class="text-xl font-bold">{name}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#173b3f]/70">{description}</p>
+              </a>
+            ))}
+          </div>
+          <a href="/destinasi-sekitar/" class="mt-6 inline-flex rounded-full bg-[#173b3f] px-5 py-2.5 font-black text-white hover:bg-[#8a3428]">Lihat semua destinasi sekitar</a>
         </div>
       </div>
     </section>

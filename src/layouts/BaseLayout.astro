@@ -4,13 +4,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  image?: string;
+  image?: string | null;
   noindex?: boolean;
 }
 
 const { title, description, image = '/photos/halaman-tengah.webp', noindex = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const absoluteImage = Astro.site ? new URL(image, Astro.site).href : undefined;
+const absoluteImage = Astro.site && image ? new URL(image, Astro.site).href : undefined;
 const robotsContent = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
 ---
 <!doctype html>

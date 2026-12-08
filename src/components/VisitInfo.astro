@@ -1,0 +1,29 @@
+---
+import type { Visit } from '../data/places';
+interface Props { info: Visit; compact?: boolean; name?: string }
+const { info, compact = false, name } = Astro.props;
+---
+{compact ? (
+  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-bold text-[#173b3f]">
+    <a class="underline" href={info.map}>Lihat {name ?? info.area} di Google Maps</a>
+    {info.rating && <a class="underline" href={info.rating.source}>{info.rating.stars}/5 · {info.rating.count} ulasan · {info.rating.label}, {info.rating.date}</a>}
+    {info.hours && <span>{info.hours}</span>}
+  </div>
+) : (
+  <section class="rounded-2xl border border-[#173b3f]/15 bg-[#fffaf0] p-5">
+    {info.manager && <p class="mb-5 text-sm leading-6"><strong>Pengelola:</strong> {info.manager}</p>}
+    <h2 class="text-2xl font-bold text-[#173b3f]">Informasi kunjungan</h2>
+    <dl class="mt-4 space-y-4 text-sm leading-6 text-[#173b3f]">
+      <div><dt class="font-bold">Jenis tempat</dt><dd>{info.category}</dd></div>
+      <div><dt class="font-bold">Lokasi</dt><dd>{info.area}</dd></div>
+      {info.hours && <div><dt class="font-bold">Jam buka</dt><dd>{info.hours}</dd></div>}
+      {info.fee && <div><dt class="font-bold">Tiket</dt><dd>{info.fee}</dd></div>}
+      <div><dt class="font-bold">Cara menuju lokasi</dt><dd>{info.arrival}</dd></div>
+    </dl>
+    <div class="mt-5 flex flex-wrap gap-4 text-sm font-bold text-[#8a3428]">
+      <a class="underline" href={info.map}>{name ? `Peta ${name}` : "Buka Google Maps"}</a>
+      {info.access && <a class="underline" href={info.access}>Peta titik keberangkatan</a>}
+      <a class="underline" href={info.source}>Rujukan destinasi</a>
+    </div>
+  </section>
+)}

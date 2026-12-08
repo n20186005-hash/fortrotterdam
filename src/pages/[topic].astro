@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { topic } = Astro.props;
 ---
 
-<BaseLayout title={topic.title} description={topic.description}>
+<BaseLayout title={topic.title} description={topic.description} image={topic.info ? topic.image ?? null : undefined}>
   <a class="skip-link" href="#isi">Lewati ke isi utama</a>
 
   <header class="relative z-40 border-b border-[#173b3f]/10 bg-[#f7f0df]/92 backdrop-blur">
